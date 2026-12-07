@@ -23,6 +23,12 @@ create index if not exists recipes_section_idx on public.recipes (section);
 
 alter table public.recipes enable row level security;
 
+-- Droits d'accès à l'API (utile si "Grant API access to new tables automatically" est désactivé).
+grant usage on schema public to anon, authenticated;
+grant select on public.recipes to anon, authenticated;
+grant insert, update, delete on public.recipes to authenticated;
+
+
 -- Tout le monde (même sans compte) peut lire les recettes : le site est public.
 drop policy if exists "lecture publique" on public.recipes;
 create policy "lecture publique" on public.recipes
