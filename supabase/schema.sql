@@ -1,0 +1,56 @@
+-- Carnet de recettes : à coller dans Supabase > SQL Editor > New query, puis "Run".
+
+create table if not exists public.recipes (
+  id           uuid primary key default gen_random_uuid(),
+  slug         text unique not null,
+  title        text not null,
+  section      text not null default 'Ajoutées',
+  tags         text[] not null default '{}',
+  times        jsonb not null default '[]',      -- [{ "label": "Prépa", "value": "10 min" }]
+  servings     text not null default '',
+  level        int  not null default 1 check (level between 1 and 3),
+  ingredients  text[] not null default '{}',
+  steps        text[] not null default '{}',
+  tip          text not null default '',
+  photo_url    text,
+  source_url   text,                             -- lien du site d'origine
+  video_url    text,                             -- lien YouTube / Instagram / TikTok
+  created_by   uuid references auth.users(id) on delete set null,
+  created_at   timestamptz not null default now()
+);
+
+create index if not exists recipes_section_idx on public.recipes (section);
+
+alter table public.recipes enable row level security;
+
+-- Tout le monde (même sans compte) peut lire les recettes : le site est public.
+drop policy if exists "lecture publique" on public.recipes;
+create policy "lecture publique" on public.recipes
+  for select using (true);
+
+-- Seuls les membres connectés (toi + les proches que tu invites) peuvent ajouter.
+drop policy if exists "ajout membres" on public.recipes;
+create policy "ajout membres" on public.recipes
+  for insert to authenticated with check (created_by = auth.uid());
+
+-- Un membre peut modifier ou supprimer ses recettes, et les recettes du carnet d'origine.
+drop policy if exists "modif membres" on public.recipes;
+create policy "modif membres" on public.recipes
+  for update to authenticated using (created_by = auth.uid() or created_by is null);
+
+drop policy if exists "suppression membres" on public.recipes;
+create policy "suppression membres" on public.recipes
+  for delete to authenticated using (created_by = auth.uid() or created_by is null);
+
+-- Espace de stockage pour les photos ajoutées depuis le site.
+insert into storage.buckets (id, name, public)
+values ('photos', 'photos', true)
+on conflict (id) do nothing;
+
+drop policy if exists "photos lecture" on storage.objects;
+create policy "photos lecture" on storage.objects
+  for select using (bucket_id = 'photos');
+
+drop policy if exists "photos envoi membres" on storage.objects;
+create policy "photos envoi membres" on storage.objects
+  for insert to authenticated with check (bucket_id = 'photos');
