@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { addItems, loadItems, removeItems, setChecked, type Item } from "@/lib/shopping";
+import { AISLE_ORDER, buildList, type Line } from "@/lib/ingredients";
 
 export default function ShoppingList() {
   const [items, setItems] = useState<Item[] | null>(null);
@@ -29,21 +30,19 @@ export default function ShoppingList() {
     return () => window.removeEventListener("courses-change", refresh);
   }, [refresh]);
 
-  // Regroupe les ingrédients par recette ; les ajouts à la main vont dans « Divers ».
-  const groups = useMemo(() => {
-    const m = new Map<string, { title: string; slug: string | null; items: Item[] }>();
-    for (const it of items || []) {
-      const key = it.recipe_slug || "_divers";
-      if (!m.has(key)) m.set(key, { title: it.recipe_title || "Divers", slug: it.recipe_slug, items: [] });
-      m.get(key)!.items.push(it);
-    }
-    return [...m.values()];
-  }, [items]);
+  // Tous les ingrédients ensemble : les quantités d'un même article sont additionnées,
+  // puis tout est rangé par rayon du magasin.
+  const lines = useMemo(() => buildList(items || []), [items]);
+  const aisles = useMemo(
+    () => AISLE_ORDER.map((a) => ({ aisle: a, lines: lines.filter((l) => l.aisle === a) })).filter((g) => g.lines.length),
+    [lines]
+  );
 
-  async function toggle(it: Item) {
-    setItems((xs) => xs!.map((x) => (x.id === it.id ? { ...x, checked: !x.checked } : x)));
+  async function toggle(line: Line) {
+    const next = !line.checked;
+    setItems((xs) => xs!.map((x) => (line.ids.includes(x.id) ? { ...x, checked: next } : x)));
     try {
-      await setChecked(it.id, !it.checked);
+      await Promise.all(line.ids.map((id) => setChecked(id, next)));
     } catch (e) {
       setError((e as Error).message);
       refresh();
@@ -66,9 +65,12 @@ export default function ShoppingList() {
     refresh();
   }
   async function share() {
-    const text = groups
-      .map((g) => `${g.title}\n` + g.items.filter((i) => !i.checked).map((i) => `- ${i.text}`).join("\n"))
-      .filter((s) => s.includes("- "))
+    const text = aisles
+      .map((g) => {
+        const todo = g.lines.filter((l) => !l.checked);
+        return todo.length ? `${g.aisle}\n` + todo.map((l) => `- ${l.name}${l.amounts ? ` : ${l.amounts}` : ""}`).join("\n") : "";
+      })
+      .filter(Boolean)
       .join("\n\n");
     try {
       if (navigator.share) await navigator.share({ title: "Liste de courses", text });
@@ -83,7 +85,7 @@ export default function ShoppingList() {
   if (items === null) return <p className="empty">Chargement…</p>;
 
   const checkedIds = items.filter((i) => i.checked).map((i) => i.id);
-  const left = items.length - checkedIds.length;
+  const left = lines.filter((l) => !l.checked).length;
 
   return (
     <div className="shop">
@@ -108,20 +110,20 @@ export default function ShoppingList() {
       ) : (
         <>
           <p className="count">{left} article{left > 1 ? "s" : ""} à acheter</p>
-          {groups.map((g) => (
-            <section key={g.slug || "divers"} className="shop-group">
-              <div className="shop-head">
-                <h2>{g.slug ? <Link href={`/recette/${g.slug}`}>{g.title}</Link> : g.title}</h2>
-                <button className="link-btn" onClick={() => remove(g.items.map((i) => i.id))}>Retirer</button>
-              </div>
+          {aisles.map((g) => (
+            <section key={g.aisle} className="shop-group">
+              <h2 className="shop-aisle">{g.aisle}</h2>
               <ul className="ingredients">
-                {g.items.map((it) => (
-                  <li key={it.id} className="shop-item">
+                {g.lines.map((l) => (
+                  <li key={l.key} className="shop-item">
                     <label>
-                      <input type="checkbox" checked={it.checked} onChange={() => toggle(it)} />
-                      <span>{it.text}</span>
+                      <input type="checkbox" checked={l.checked} onChange={() => toggle(l)} />
+                      <span>
+                        {l.name}
+                        {l.amounts && <span className="shop-qty"> · {l.amounts}</span>}
+                      </span>
                     </label>
-                    <button className="icon-btn" aria-label={`Supprimer ${it.text}`} onClick={() => remove([it.id])}>×</button>
+                    <button className="icon-btn" aria-label={`Supprimer ${l.name}`} onClick={() => remove(l.ids)}>×</button>
                   </li>
                 ))}
               </ul>

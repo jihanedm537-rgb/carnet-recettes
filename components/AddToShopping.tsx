@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { addItems } from "@/lib/shopping";
+import { splitLine } from "@/lib/ingredients";
 
 export default function AddToShopping({ slug, title, ingredients }: { slug: string; title: string; ingredients: string[] }) {
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
@@ -9,7 +10,7 @@ export default function AddToShopping({ slug, title, ingredients }: { slug: stri
   async function add() {
     setState("busy");
     try {
-      await addItems(ingredients, { slug, title });
+      await addItems(ingredients.flatMap(splitLine), { slug, title });
       setState("done");
     } catch {
       setState("error");

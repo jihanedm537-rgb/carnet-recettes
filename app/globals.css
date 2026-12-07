@@ -170,9 +170,8 @@ h1, h2, h3 { font-family: var(--font-script), cursive; color: var(--brick); line
 .shop-new { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
 .shop-new .search { flex: 1; }
 .shop-group { margin-top: 18px; }
-.shop-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.shop-head h2 { font-size: 28px; }
-.shop-head h2 a { text-decoration: none; }
+.shop-aisle { font-size: 28px; border-bottom: 1.5px dashed var(--line); padding-bottom: 4px; margin-bottom: 4px; }
+.shop-qty { color: var(--ink-soft); }
 .shop-item { display: flex; align-items: center; gap: 6px; }
 .shop-item label { flex: 1; }
 .link-btn { background: none; border: 0; color: var(--ink-soft); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 6px; }
