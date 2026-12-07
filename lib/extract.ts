@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { parseVideo } from "./video";
+import { instagramInfo, tiktokInfo, videoFrames } from "./social";
 
 export type Draft = {
   title: string;
@@ -14,6 +15,7 @@ export type Draft = {
   photo_url: string | null;
   source_url: string | null;
   video_url: string | null;
+  photo_b64?: string; // image tirée de la vidéo, envoyée dans Supabase par la route
 };
 
 const UA =
@@ -257,6 +259,34 @@ export async function extractRecipe(url: string, pasted: string): Promise<Draft>
     photo = yt.thumbnail;
     material += `Titre de la vidéo : ${yt.title}\nDescription :\n${yt.description}\n`;
     if (yt.transcript) material += `\nTranscription de ce qui est dit dans la vidéo :\n${yt.transcript}\n`;
+  } else if (url && (video?.kind === "tiktok" || video?.kind === "instagram")) {
+    // Lien TikTok / Instagram : légende + images de la vidéo (accès publics, gratuits, non officiels)
+    const info = video.kind === "tiktok" ? await tiktokInfo(url) : await instagramInfo(video.id);
+    if (info.caption) material += `Légende de la vidéo :\n${info.caption}\n`;
+    const frames = info.videoUrl ? await videoFrames(info.videoUrl) : [];
+    if (!frames.length && !info.caption && !pasted) {
+      throw new Error(
+        video.kind === "instagram"
+          ? "Instagram ne laisse pas lire cette vidéo. Colle sa légende dans le champ texte, ou enregistre la vidéo et utilise « Générer depuis une vidéo »."
+          : "TikTok ne laisse pas lire cette vidéo pour le moment. Colle sa description, ou enregistre la vidéo et utilise « Générer depuis une vidéo »."
+      );
+    }
+    const draft = await withClaude(material, {}, frames);
+    return {
+      title: draft.title || "Nouvelle recette",
+      section: draft.section || "Ajoutées",
+      tags: draft.tags || [],
+      times: (draft.times || []).filter((t) => t.value),
+      servings: draft.servings || "",
+      level: Math.min(3, Math.max(1, Number(draft.level) || 1)),
+      ingredients: draft.ingredients || [],
+      steps: draft.steps || [],
+      tip: draft.tip || "",
+      photo_url: frames.length ? null : info.thumbnail,
+      photo_b64: frames.length ? frames[frames.length - 1] : undefined,
+      source_url: null,
+      video_url: url,
+    };
   } else if (url) {
     const html = await fetchText(url);
     const ld = html ? fromJsonLd(html) : null;

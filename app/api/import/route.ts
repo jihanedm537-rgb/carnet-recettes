@@ -23,8 +23,15 @@ export async function POST(req: Request) {
   try {
     const draft = await extractRecipe(String(url).trim(), String(text).slice(0, 20000));
 
+    // Image tirée de la vidéo (TikTok / Instagram) : elle devient la photo de la recette.
+    if (draft.photo_b64) {
+      const path = `videos/${data.user.id}/${crypto.randomUUID()}.jpg`;
+      const up = await supabase.storage.from("photos").upload(path, Buffer.from(draft.photo_b64, "base64"), { contentType: "image/jpeg" });
+      if (!up.error) draft.photo_url = supabase.storage.from("photos").getPublicUrl(path).data.publicUrl;
+      delete draft.photo_b64;
+    }
     // On garde une copie de la photo dans ton espace Supabase (les liens Instagram expirent).
-    if (draft.photo_url) {
+    if (draft.photo_url && !draft.photo_url.includes("/storage/v1/object/public/photos/")) {
       try {
         const img = await fetch(draft.photo_url, { signal: AbortSignal.timeout(10000) });
         const type = img.headers.get("content-type") || "";

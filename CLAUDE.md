@@ -6,7 +6,8 @@ Site + app installable (PWA) de recettes de Jihane. Interface et contenus **en f
 - Next.js 15 (App Router, TypeScript), React 19, CSS maison dans `app/globals.css` (pas de Tailwind).
 - Supabase : tables `public.recipes` et `public.shopping_items` (liste de courses par membre), bucket `photos`, connexion par lien magique (inscriptions fermées : membres invités seulement). Schéma : `supabase/schema.sql`, données : `supabase/seed.sql`.
 - Claude (SDK `@anthropic-ai/sdk`) dans `lib/extract.ts` : transforme un lien (site, YouTube, Instagram, TikTok) ou un texte collé en fiche recette JSON. Route : `app/api/import/route.ts` (réservée aux membres connectés) ; pour YouTube, les sous-titres sont lus et transmis à Claude.
-- Générateur depuis une vidéo : `lib/frames.ts` extrait 8 à 16 images dans le navigateur, `app/api/import-video/route.ts` les envoie à Claude (vision) et enregistre l'image choisie comme photo. Le son n'est pas analysé.
+- Liens TikTok / Instagram : `lib/social.ts` récupère légende + fichier vidéo par des accès publics gratuits et non officiels (oEmbed TikTok, tikwm, page embed Instagram), puis `ffmpeg-static` extrait 8 à 14 images envoyées à Claude (vision). Fragile : si un accès casse, l'utilisatrice peut coller la légende ou envoyer la vidéo.
+- Envoi d'une vidéo (secours) : `lib/frames.ts` extrait 8 à 16 images dans le navigateur, `app/api/import-video/route.ts` les envoie à Claude (vision) et enregistre l'image choisie comme photo. Le son n'est pas analysé.
 - Polices auto-hébergées via `@fontsource` (Dancing Script, Patrick Hand, Quicksand).
 
 ## Projet Supabase

@@ -126,16 +126,16 @@ export default function RecipeForm({ initial, userId }: { initial: Recipe | null
       {!initial && (
         <section className="tip" style={{ transform: "none", marginTop: 0 }}>
           <h3>Importer depuis un lien</h3>
-          <p className="hint">Site de recettes, vidéo YouTube, Reel Instagram ou TikTok : Claude remplit la fiche pour toi.</p>
+          <p className="hint">Colle le lien d&apos;un site de recettes ou d&apos;une vidéo YouTube, Instagram ou TikTok : Claude lit la page, ou regarde la vidéo et ses sous-titres, puis remplit la fiche.</p>
           <div className="form" style={{ marginTop: 10 }}>
             <label>Lien
               <input type="url" inputMode="url" placeholder="https://…" value={link} onChange={(e) => setLink(e.target.value)} />
             </label>
-            <label>Description ou légende (conseillé pour Instagram et TikTok)
+            <label>Légende ou texte (facultatif, aide Claude si le lien est bloqué)
               <textarea placeholder="Colle ici le texte sous la vidéo : ingrédients, étapes…" value={pasted} onChange={(e) => setPasted(e.target.value)} />
             </label>
             <button type="button" className="btn btn-primary" onClick={importer} disabled={!!busy || (!link && !pasted)}>
-              {busy === "import" ? <><span className="spinner" /> Claude lit la recette…</> : "✨ Remplir la fiche avec Claude"}
+              {busy === "import" ? <><span className="spinner" /> {isVideoLink(link) ? "Claude regarde la vidéo… (jusqu'à 1 min)" : "Claude lit la recette…"}</> : "✨ Générer la recette avec Claude"}
             </button>
           </div>
         </section>
@@ -143,11 +143,10 @@ export default function RecipeForm({ initial, userId }: { initial: Recipe | null
 
       {!initial && (
         <section className="tip video-gen" style={{ transform: "none", marginTop: 0 }}>
-          <h3>🎬 Générer depuis une vidéo</h3>
+          <h3>🎬 Le lien ne marche pas ? Envoie la vidéo</h3>
           <p className="hint">
-            Pour un Reel, un TikTok ou une vidéo filmée par toi : enregistre la vidéo sur ton appareil puis choisis-la ici.
-            Claude regarde la vidéo image par image (texte à l&apos;écran, ingrédients, gestes) et rédige la recette.
-            Pour YouTube, colle simplement le lien au-dessus : les sous-titres sont lus automatiquement.
+            Si Instagram ou TikTok bloque le lien, ou pour une vidéo filmée par toi : enregistre la vidéo sur ton appareil
+            et choisis-la ici. Claude la regarde image par image et rédige la recette.
           </p>
           <label className="btn btn-ghost file-btn">
             {busy === "frames" ? `Lecture de la vidéo… ${progress}` : "Choisir une vidéo"}
