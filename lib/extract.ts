@@ -128,7 +128,38 @@ function fromJsonLd(html: string): Partial<Draft> | null {
   return null;
 }
 
-// 2. YouTube : titre + miniature (oEmbed) et description de la vidéo.
+// Sous-titres de la vidéo (manuels ou automatiques) : c'est là que se trouve la recette
+// quand elle est seulement dite à l'oral.
+async function youtubeTranscript(html: string): Promise<string> {
+  const m = html.match(/"captionTracks":(\[.*?\])/);
+  if (!m) return "";
+  let tracks: { baseUrl: string; languageCode: string; kind?: string }[] = [];
+  try {
+    tracks = JSON.parse(m[1]);
+  } catch {
+    return "";
+  }
+  const pick =
+    tracks.find((t) => t.languageCode.startsWith("fr") && t.kind !== "asr") ||
+    tracks.find((t) => t.languageCode.startsWith("fr")) ||
+    tracks.find((t) => t.kind !== "asr") ||
+    tracks[0];
+  if (!pick) return "";
+  try {
+    const r = await fetch(pick.baseUrl.replace(/\\u0026/g, "&") + "&fmt=json3", { signal: AbortSignal.timeout(10000) });
+    const j = await r.json();
+    return (j.events || [])
+      .flatMap((e: { segs?: { utf8: string }[] }) => (e.segs || []).map((s) => s.utf8))
+      .join("")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 20000);
+  } catch {
+    return "";
+  }
+}
+
+// 2. YouTube : titre + miniature (oEmbed), description et sous-titres de la vidéo.
 async function youtubeInfo(url: string, id: string) {
   let title = "";
   let description = "";
@@ -148,8 +179,8 @@ async function youtubeInfo(url: string, id: string) {
       title ||= j.items?.[0]?.snippet?.title || "";
     } catch {}
   }
+  const html = await fetchText(`https://www.youtube.com/watch?v=${id}&hl=fr`);
   if (!description) {
-    const html = await fetchText(`https://www.youtube.com/watch?v=${id}`);
     const m = html.match(/"shortDescription":"((?:[^"\\]|\\.)*)"/);
     if (m) {
       try {
@@ -157,14 +188,18 @@ async function youtubeInfo(url: string, id: string) {
       } catch {}
     }
   }
-  return { title, description, thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` };
+  const transcript = await youtubeTranscript(html);
+  return { title, description, transcript, thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` };
 }
 
 // 3. Claude met en forme le texte (description, légende, page) en fiche recette.
-async function withClaude(material: string, hint: Partial<Draft>): Promise<Partial<Draft>> {
+async function withClaude(material: string, hint: Partial<Draft>, images: string[] = []): Promise<Partial<Draft>> {
   if (!process.env.ANTHROPIC_API_KEY) throw new Error("Clé ANTHROPIC_API_KEY manquante sur le serveur.");
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-  const prompt = `Tu reçois le contenu d'une recette trouvée en ligne (page web, description de vidéo YouTube, légende Instagram ou TikTok, ou texte collé).
+  const intro = images.length
+    ? `Tu reçois ${images.length} images tirées, dans l'ordre, d'une vidéo de recette (Reel, TikTok, Short…), parfois avec sa légende. Lis le texte affiché à l'écran et observe les gestes et les ingrédients pour reconstituer la recette. Estime les quantités seulement si elles sont visibles ou écrites ; sinon, écris l'ingrédient sans quantité.`
+    : "Tu reçois le contenu d'une recette trouvée en ligne (page web, description et transcription de vidéo YouTube, légende Instagram ou TikTok, ou texte collé).";
+  const prompt = `${intro}
 Rédige la fiche recette EN FRANÇAIS (traduis si besoin), sans inventer : si une info manque, laisse le champ vide.
 Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, de la forme :
 {"title": "", "section": "une de : Petit-déjeuner & brunch | Salades & entrées | Plats du quotidien | Plats du soir | Recettes d'hiver | Recettes du monde | Healthy | Douceurs",
@@ -180,8 +215,19 @@ ${material.slice(0, 15000)}
 """`;
   const msg = await client.messages.create({
     model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
-    max_tokens: 2000,
-    messages: [{ role: "user", content: prompt }],
+    max_tokens: 2500,
+    messages: [
+      {
+        role: "user",
+        content: [
+          ...images.map((data) => ({
+            type: "image" as const,
+            source: { type: "base64" as const, media_type: "image/jpeg" as const, data },
+          })),
+          { type: "text" as const, text: prompt },
+        ],
+      },
+    ],
   });
   const out = msg.content.map((c) => ("text" in c ? c.text : "")).join("");
   const json = out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1);
@@ -210,6 +256,7 @@ export async function extractRecipe(url: string, pasted: string): Promise<Draft>
     hint.title = yt.title;
     photo = yt.thumbnail;
     material += `Titre de la vidéo : ${yt.title}\nDescription :\n${yt.description}\n`;
+    if (yt.transcript) material += `\nTranscription de ce qui est dit dans la vidéo :\n${yt.transcript}\n`;
   } else if (url) {
     const html = await fetchText(url);
     const ld = html ? fromJsonLd(html) : null;
@@ -244,6 +291,29 @@ export async function extractRecipe(url: string, pasted: string): Promise<Draft>
     tip: draft.tip || "",
     photo_url: photo,
     source_url: isVideo ? null : url || null,
+    video_url: isVideo ? url : null,
+  };
+}
+
+// 4. Vidéo envoyée depuis le téléphone : le navigateur en extrait des images,
+// Claude les regarde (texte à l'écran, gestes, ingrédients) et rédige la fiche.
+export async function extractFromFrames(frames: string[], pasted: string, url: string): Promise<Draft> {
+  const video = parseVideo(url);
+  const isVideo = !!video && video.kind !== "other";
+  const material = pasted ? `Légende ou description de la vidéo :\n${pasted}` : "(pas de légende)";
+  const draft = await withClaude(material, {}, frames);
+  return {
+    title: draft.title || "Nouvelle recette",
+    section: draft.section || "Ajoutées",
+    tags: draft.tags || [],
+    times: (draft.times || []).filter((t) => t.value),
+    servings: draft.servings || "",
+    level: Math.min(3, Math.max(1, Number(draft.level) || 1)),
+    ingredients: draft.ingredients || [],
+    steps: draft.steps || [],
+    tip: draft.tip || "",
+    photo_url: null,
+    source_url: url && !isVideo ? url : null,
     video_url: isVideo ? url : null,
   };
 }

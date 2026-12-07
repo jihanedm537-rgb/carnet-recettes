@@ -178,3 +178,12 @@ h1, h2, h3 { font-family: var(--font-script), cursive; color: var(--brick); line
 .icon-btn { width: 44px; height: 44px; flex-shrink: 0; border: 0; background: none; color: #b3a092; font-size: 24px; cursor: pointer; border-radius: 50%; }
 .icon-btn:hover { background: var(--peach-soft); color: var(--brick); }
 @media (max-width: 520px) { .topnav .btn { padding: 0 12px; font-size: 14px; } .brand { font-size: 24px; } }
+
+/* générateur depuis une vidéo */
+.video-gen { display: flex; flex-direction: column; gap: 8px; }
+.file-btn { position: relative; align-self: flex-start; overflow: hidden; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.frame { padding: 0; border: 3px solid transparent; border-radius: 8px; background: #fff; cursor: pointer; min-height: 44px; }
+.frame img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 5px; }
+.frame[aria-checked="true"] { border-color: var(--brick); }

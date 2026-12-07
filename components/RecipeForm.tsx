@@ -4,6 +4,7 @@ import { useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { SECTIONS, slugify, type Recipe } from "@/lib/types";
 import { isVideoLink } from "@/lib/video";
+import { extractFrames } from "@/lib/frames";
 
 type Form = {
   title: string; section: string; tags: string; prep: string; cook: string; servings: string; level: number;
@@ -25,7 +26,10 @@ export default function RecipeForm({ initial, userId }: { initial: Recipe | null
   const [f, setF] = useState<Form>(toForm(initial));
   const [link, setLink] = useState("");
   const [pasted, setPasted] = useState("");
-  const [busy, setBusy] = useState<"" | "import" | "save" | "photo">("");
+  const [busy, setBusy] = useState<"" | "import" | "save" | "photo" | "frames" | "video">("");
+  const [frames, setFrames] = useState<string[]>([]);
+  const [cover, setCover] = useState(0);
+  const [progress, setProgress] = useState("");
   const [msg, setMsg] = useState<{ kind: "error" | "ok"; text: string } | null>(null);
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setF({ ...f, [k]: k === "level" ? Number(e.target.value) : e.target.value });
@@ -43,6 +47,38 @@ export default function RecipeForm({ initial, userId }: { initial: Recipe | null
       setMsg({ kind: "ok", text: "Fiche remplie ! Vérifie et corrige si besoin, puis enregistre." });
     } catch (e) {
       setMsg({ kind: "error", text: (e as Error).message || "L'import a échoué." });
+    }
+    setBusy("");
+  }
+
+  async function pickVideo(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setBusy("frames"); setMsg(null); setFrames([]);
+    try {
+      const fr = await extractFrames(file, (d, n) => setProgress(`${d}/${n}`));
+      setFrames(fr);
+      setCover(fr.length - 1);
+    } catch (err) {
+      setMsg({ kind: "error", text: (err as Error).message });
+    }
+    setProgress(""); setBusy("");
+    e.target.value = "";
+  }
+
+  async function generateFromVideo() {
+    setBusy("video"); setMsg(null);
+    try {
+      const res = await fetch("/api/import-video", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ frames, cover, text: pasted, url: link.trim() }),
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error);
+      setF(toForm(j.draft));
+      setMsg({ kind: "ok", text: "Recette générée à partir de la vidéo ! Vérifie surtout les quantités, puis enregistre." });
+    } catch (err) {
+      setMsg({ kind: "error", text: (err as Error).message || "La génération a échoué." });
     }
     setBusy("");
   }
@@ -102,6 +138,41 @@ export default function RecipeForm({ initial, userId }: { initial: Recipe | null
               {busy === "import" ? <><span className="spinner" /> Claude lit la recette…</> : "✨ Remplir la fiche avec Claude"}
             </button>
           </div>
+        </section>
+      )}
+
+      {!initial && (
+        <section className="tip video-gen" style={{ transform: "none", marginTop: 0 }}>
+          <h3>🎬 Générer depuis une vidéo</h3>
+          <p className="hint">
+            Pour un Reel, un TikTok ou une vidéo filmée par toi : enregistre la vidéo sur ton appareil puis choisis-la ici.
+            Claude regarde la vidéo image par image (texte à l&apos;écran, ingrédients, gestes) et rédige la recette.
+            Pour YouTube, colle simplement le lien au-dessus : les sous-titres sont lus automatiquement.
+          </p>
+          <label className="btn btn-ghost file-btn">
+            {busy === "frames" ? `Lecture de la vidéo… ${progress}` : "Choisir une vidéo"}
+            <input type="file" accept="video/*" onChange={pickVideo} disabled={!!busy} />
+          </label>
+          {frames.length > 0 && (
+            <>
+              <p className="hint" style={{ marginTop: 12 }}>{frames.length} images extraites. Touche celle qui servira de photo :</p>
+              <div className="frames" role="radiogroup" aria-label="Photo de la recette">
+                {frames.map((src, i) => (
+                  <button
+                    type="button" key={i} role="radio" aria-checked={cover === i}
+                    aria-label={`Image ${i + 1}`} className="frame" onClick={() => setCover(i)}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt="" />
+                  </button>
+                ))}
+              </div>
+              <p className="hint">Astuce : colle aussi la légende de la vidéo dans le champ « Description » au-dessus, Claude s&apos;en servira.</p>
+              <button type="button" className="btn btn-primary" onClick={generateFromVideo} disabled={!!busy}>
+                {busy === "video" ? <><span className="spinner" /> Claude regarde la vidéo…</> : "✨ Générer la recette"}
+              </button>
+            </>
+          )}
         </section>
       )}
 
