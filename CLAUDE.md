@@ -4,7 +4,7 @@ Site + app installable (PWA) de recettes de Jihane. Interface et contenus **en f
 
 ## Stack
 - Next.js 15 (App Router, TypeScript), React 19, CSS maison dans `app/globals.css` (pas de Tailwind).
-- Supabase : tables `public.recipes` et `public.shopping_items` (liste de courses par membre), bucket `photos`, connexion par lien magique (inscriptions fermées : membres invités seulement). Schéma : `supabase/schema.sql`, données : `supabase/seed.sql`.
+- Supabase : tables `public.recipes` et `public.shopping_items` (liste de courses par membre), bucket `photos`, comptes e-mail + mot de passe ouverts à tous (page `/connexion` : connexion, création de compte, mot de passe oublié). Rôle admin : adresses de la table `public.admins` (fonction `public.is_admin()`, helper `lib/auth.ts`) ; l'admin peut modifier/supprimer toutes les recettes, les autres seulement les leurs. Schéma : `supabase/schema.sql`, données : `supabase/seed.sql`.
 - Claude (SDK `@anthropic-ai/sdk`) dans `lib/extract.ts` : transforme un lien (site, YouTube, Instagram, TikTok) ou un texte collé en fiche recette JSON. Route : `app/api/import/route.ts` (réservée aux membres connectés) ; pour YouTube, les sous-titres sont lus et transmis à Claude.
 - Liens TikTok / Instagram : `lib/social.ts` récupère légende + fichier vidéo par des accès publics gratuits et non officiels (oEmbed TikTok, tikwm, page embed Instagram), puis `ffmpeg-static` extrait 8 à 14 images envoyées à Claude (vision). Fragile : si un accès casse, l'utilisatrice peut coller la légende ou envoyer la vidéo.
 - Envoi d'une vidéo (secours) : `lib/frames.ts` extrait 8 à 16 images dans le navigateur, `app/api/import-video/route.ts` les envoie à Claude (vision) et enregistre l'image choisie comme photo. Le son n'est pas analysé.
@@ -25,4 +25,4 @@ Site + app installable (PWA) de recettes de Jihane. Interface et contenus **en f
 - Toute modification du schéma : l'ajouter à `supabase/schema.sql` (idempotent) et l'appliquer dans le SQL Editor de Supabase.
 
 ## Pages
-`/` accueil (recherche + catégories) · `/recette/[slug]` fiche · `/ajouter` (import par lien, création, `?modifier=slug`) · `/courses` (liste de courses : Supabase si connecté, sinon localStorage — `lib/shopping.ts`) · `/connexion` · `/auth/callback` · `/auth/deconnexion`
+`/` accueil (recherche + catégories) · `/recette/[slug]` fiche · `/ajouter` (import par lien, création, `?modifier=slug`) · `/courses` (liste de courses : Supabase si connecté, sinon localStorage — `lib/shopping.ts`) · `/connexion` · `/mot-de-passe` · `/auth/callback` · `/auth/deconnexion`

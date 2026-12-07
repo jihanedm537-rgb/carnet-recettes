@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabase/server";
 
-// Le lien magique reçu par e-mail arrive ici.
+// Les liens reçus par e-mail (confirmation, mot de passe oublié) arrivent ici.
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
@@ -9,5 +9,7 @@ export async function GET(request: Request) {
     const supabase = await supabaseServer();
     await supabase.auth.exchangeCodeForSession(code);
   }
-  return NextResponse.redirect(new URL("/", url.origin));
+  // « next » permet d'arriver sur la page du nouveau mot de passe ; on n'accepte qu'un chemin du site.
+  const next = url.searchParams.get("next") || "/";
+  return NextResponse.redirect(new URL(next.startsWith("/") && !next.startsWith("//") ? next : "/", url.origin));
 }

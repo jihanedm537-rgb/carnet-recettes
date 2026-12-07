@@ -5,7 +5,7 @@ import "@fontsource/patrick-hand/400.css";
 import "@fontsource/quicksand/500.css";
 import "@fontsource/quicksand/700.css";
 import Link from "next/link";
-import { supabaseServer } from "@/lib/supabase/server";
+import { currentUser } from "@/lib/auth";
 import "./globals.css";
 
 
@@ -20,9 +20,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#F3D9CB", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const supabase = await supabaseServer();
-  const { data } = await supabase.auth.getUser();
-  const user = data.user;
+  const { user, isAdmin } = await currentUser();
 
   return (
     <html lang="fr">
@@ -33,13 +31,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/courses" className="btn btn-ghost" aria-label="Ma liste de courses">🛒 Courses</Link>
             {user ? (
               <>
+                {isAdmin && <span className="admin-badge" title="Tu peux modifier toutes les recettes">Admin</span>}
                 <Link href="/ajouter" className="btn btn-primary">+ Ajouter</Link>
                 <form action="/auth/deconnexion" method="post">
                   <button className="btn btn-ghost" type="submit">Déconnexion</button>
                 </form>
               </>
             ) : (
-              <Link href="/connexion" className="btn btn-ghost">Se connecter</Link>
+              <Link href="/connexion" className="btn btn-primary">Se connecter / Créer un compte</Link>
             )}
           </nav>
         </header>

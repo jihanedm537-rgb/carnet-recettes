@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { supabaseServer } from "@/lib/supabase/server";
+import { currentUser } from "@/lib/auth";
 import { parseVideo } from "@/lib/video";
 import type { Recipe } from "@/lib/types";
 import Ingredients from "@/components/Ingredients";
@@ -26,9 +27,8 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
   const r = await load(slug);
   if (!r) notFound();
 
-  const supabase = await supabaseServer();
-  const { data: auth } = await supabase.auth.getUser();
-  const canEdit = !!auth.user && (!r.created_by || r.created_by === auth.user.id);
+  const { user, isAdmin } = await currentUser();
+  const canEdit = !!user && (isAdmin || r.created_by === user.id);
   const video = parseVideo(r.video_url);
 
   return (

@@ -187,3 +187,10 @@ h1, h2, h3 { font-family: var(--font-script), cursive; color: var(--brick); line
 .frame { padding: 0; border: 3px solid transparent; border-radius: 8px; background: #fff; cursor: pointer; min-height: 44px; }
 .frame img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 5px; }
 .frame[aria-checked="true"] { border-color: var(--brick); }
+
+/* connexion */
+.tabs { display: flex; gap: 8px; justify-content: center; margin: 14px 0 18px; }
+.tabs .chip[aria-selected="true"] { background: var(--peach); border-color: var(--peach); color: var(--brick); }
+.pw { display: flex; gap: 6px; align-items: center; }
+.pw input { flex: 1; }
+.admin-badge { font-family: var(--font-sans), sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: var(--sage); color: var(--sage-ink); padding: 4px 10px; border-radius: 999px; }
