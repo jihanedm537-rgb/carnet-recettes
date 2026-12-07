@@ -4,7 +4,7 @@ Site + app installable (PWA) de recettes de Jihane. Interface et contenus **en f
 
 ## Stack
 - Next.js 15 (App Router, TypeScript), React 19, CSS maison dans `app/globals.css` (pas de Tailwind).
-- Supabase : table `public.recipes`, bucket `photos`, connexion par lien magique (inscriptions fermées : membres invités seulement). Schéma : `supabase/schema.sql`, données : `supabase/seed.sql`.
+- Supabase : tables `public.recipes` et `public.shopping_items` (liste de courses par membre), bucket `photos`, connexion par lien magique (inscriptions fermées : membres invités seulement). Schéma : `supabase/schema.sql`, données : `supabase/seed.sql`.
 - Claude (SDK `@anthropic-ai/sdk`) dans `lib/extract.ts` : transforme un lien (site, YouTube, Instagram, TikTok) ou un texte collé en fiche recette JSON. Route : `app/api/import/route.ts` (réservée aux membres connectés).
 - Polices auto-hébergées via `@fontsource` (Dancing Script, Patrick Hand, Quicksand).
 
@@ -23,4 +23,4 @@ Site + app installable (PWA) de recettes de Jihane. Interface et contenus **en f
 - Toute modification du schéma : l'ajouter à `supabase/schema.sql` (idempotent) et l'appliquer dans le SQL Editor de Supabase.
 
 ## Pages
-`/` accueil (recherche + catégories) · `/recette/[slug]` fiche · `/ajouter` (import par lien, création, `?modifier=slug`) · `/connexion` · `/auth/callback` · `/auth/deconnexion`
+`/` accueil (recherche + catégories) · `/recette/[slug]` fiche · `/ajouter` (import par lien, création, `?modifier=slug`) · `/courses` (liste de courses : Supabase si connecté, sinon localStorage — `lib/shopping.ts`) · `/connexion` · `/auth/callback` · `/auth/deconnexion`

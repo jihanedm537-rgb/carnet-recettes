@@ -30,6 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <header className="topbar">
           <Link href="/" className="brand">{SITE}</Link>
           <nav className="topnav">
+            <Link href="/courses" className="btn btn-ghost" aria-label="Ma liste de courses">🛒 Courses</Link>
             {user ? (
               <>
                 <Link href="/ajouter" className="btn btn-primary">+ Ajouter</Link>

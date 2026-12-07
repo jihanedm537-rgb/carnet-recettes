@@ -6,6 +6,7 @@ import { parseVideo } from "@/lib/video";
 import type { Recipe } from "@/lib/types";
 import Ingredients from "@/components/Ingredients";
 import DeleteButton from "@/components/DeleteButton";
+import AddToShopping from "@/components/AddToShopping";
 
 export const dynamic = "force-dynamic";
 
@@ -57,6 +58,7 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
         <section>
           <h2 className="label">Ingrédients ♡</h2>
           <Ingredients items={r.ingredients} />
+          <AddToShopping slug={r.slug} title={r.title} ingredients={r.ingredients} />
         </section>
         <section>
           <h2 className="label">Préparation ♡</h2>
