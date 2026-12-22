@@ -20,6 +20,7 @@ export type Recipe = {
 export const SECTIONS = [
   "Petit-déjeuner & brunch",
   "Salades & entrées",
+  "Apéro & petits fours",
   "Plats du quotidien",
   "Plats du soir",
   "Recettes d'hiver",

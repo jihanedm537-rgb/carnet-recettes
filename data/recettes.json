@@ -2852,5 +2852,349 @@
   "photo_url": null,
   "source_url": null,
   "video_url": null
+ },
+ {
+  "slug": "gougeres-au-fromage",
+  "title": "Gougères au fromage",
+  "section": "Apéro & petits fours",
+  "tags": [
+   "Apéro"
+  ],
+  "times": [
+   {
+    "label": "Prépa",
+    "value": "20 min"
+   },
+   {
+    "label": "Cuisson",
+    "value": "25 min"
+   }
+  ],
+  "servings": "30 gougères",
+  "level": 2,
+  "ingredients": [
+   "25 cl d'eau",
+   "80 g de beurre",
+   "1/2 c. à c. de sel",
+   "150 g de farine",
+   "4 œufs",
+   "120 g de comté râpé",
+   "1 pincée de muscade"
+  ],
+  "steps": [
+   "Préchauffe le four à 190 °C. Porte à ébullition l'eau, le beurre et le sel.",
+   "Hors du feu, verse la farine d'un coup et mélange. Remets 1 min sur le feu pour dessécher la pâte.",
+   "Laisse tiédir 5 min, puis ajoute les œufs un par un en mélangeant bien.",
+   "Incorpore le comté et la muscade.",
+   "Dépose des petites noix de pâte sur une plaque, bien espacées.",
+   "Enfourne 25 min sans ouvrir la porte : elles doivent être bien dorées."
+  ],
+  "tip": "Congèle-les cuites : 5 min à 180 °C et elles sont prêtes pour l'apéro.",
+  "photo_url": null,
+  "source_url": null,
+  "video_url": null
+ },
+ {
+  "slug": "mini-quiches-saumon-aneth",
+  "title": "Mini-quiches saumon & aneth",
+  "section": "Apéro & petits fours",
+  "tags": [
+   "Apéro"
+  ],
+  "times": [
+   {
+    "label": "Prépa",
+    "value": "20 min"
+   },
+   {
+    "label": "Cuisson",
+    "value": "20 min"
+   }
+  ],
+  "servings": "24 mini-quiches",
+  "level": 1,
+  "ingredients": [
+   "2 pâtes brisées",
+   "3 œufs",
+   "20 cl de crème liquide",
+   "150 g de saumon fumé",
+   "60 g d'emmental râpé",
+   "1/2 bouquet d'aneth",
+   "1 pincée de poivre"
+  ],
+  "steps": [
+   "Préchauffe le four à 180 °C.",
+   "Découpe 24 disques de pâte et garnis des moules à mini-muffins.",
+   "Répartis le saumon en petits morceaux et l'emmental.",
+   "Fouette les œufs, la crème, l'aneth ciselé et le poivre, puis verse dans les moules.",
+   "Enfourne 20 min, jusqu'à ce que ce soit doré. Sers tiède."
+  ],
+  "tip": "Pas de sel dans l'appareil : le saumon fumé suffit.",
+  "photo_url": null,
+  "source_url": null,
+  "video_url": null
+ },
+ {
+  "slug": "roules-feuilletes-dinde-fromage",
+  "title": "Roulés feuilletés dinde & fromage",
+  "section": "Apéro & petits fours",
+  "tags": [
+   "Apéro"
+  ],
+  "times": [
+   {
+    "label": "Prépa",
+    "value": "15 min"
+   },
+   {
+    "label": "Repos",
+    "value": "20 min"
+   },
+   {
+    "label": "Cuisson",
+    "value": "15 min"
+   }
+  ],
+  "servings": "30 roulés",
+  "level": 1,
+  "ingredients": [
+   "1 pâte feuilletée rectangulaire",
+   "6 tranches de blanc de dinde halal",
+   "100 g de fromage frais",
+   "60 g d'emmental râpé",
+   "1 c. à s. de moutarde",
+   "1 jaune d'œuf"
+  ],
+  "steps": [
+   "Étale la pâte et tartine-la de moutarde, puis de fromage frais.",
+   "Couvre avec les tranches de dinde et parsème d'emmental.",
+   "Roule bien serré dans la longueur et place 20 min au congélateur.",
+   "Préchauffe le four à 200 °C. Coupe le rouleau en tranches de 1 cm.",
+   "Pose-les à plat sur une plaque, dore au jaune d'œuf et enfourne 15 min."
+  ],
+  "tip": "Le passage au congélateur est le secret pour des tranches bien nettes.",
+  "photo_url": null,
+  "source_url": null,
+  "video_url": null
+ },
+ {
+  "slug": "briouates-kefta",
+  "title": "Briouates à la kefta",
+  "section": "Apéro & petits fours",
+  "tags": [
+   "Apéro"
+  ],
+  "times": [
+   {
+    "label": "Prépa",
+    "value": "40 min"
+   },
+   {
+    "label": "Cuisson",
+    "value": "20 min"
+   }
+  ],
+  "servings": "24 briouates",
+  "level": 2,
+  "ingredients": [
+   "400 g de bœuf haché halal",
+   "1 oignon",
+   "2 œufs",
+   "1/2 bouquet de persil",
+   "1/2 bouquet de coriandre",
+   "1 c. à c. de cumin",
+   "1 c. à c. de paprika",
+   "12 feuilles de brick",
+   "50 g de beurre fondu"
+  ],
+  "steps": [
+   "Fais revenir l'oignon haché, ajoute la viande, le cumin, le paprika, du sel et du poivre. Cuis 8 min.",
+   "Ajoute les herbes ciselées et les œufs battus, remue 1 min, puis laisse refroidir.",
+   "Préchauffe le four à 190 °C. Coupe les feuilles de brick en deux et beurre-les.",
+   "Plie chaque demi-feuille en bande, pose 1 c. à s. de farce au bout et plie en triangle.",
+   "Pose sur une plaque, beurre le dessus et enfourne 12 min : elles doivent être croustillantes."
+  ],
+  "tip": "Prépare-les crues à l'avance et congèle-les à plat : elles vont directement au four.",
+  "photo_url": null,
+  "source_url": null,
+  "video_url": null
+ },
+ {
+  "slug": "bouchees-feuilletees-chevre-miel",
+  "title": "Bouchées feuilletées chèvre & miel",
+  "section": "Apéro & petits fours",
+  "tags": [
+   "Apéro"
+  ],
+  "times": [
+   {
+    "label": "Prépa",
+    "value": "10 min"
+   },
+   {
+    "label": "Cuisson",
+    "value": "15 min"
+   }
+  ],
+  "servings": "24 bouchées",
+  "level": 1,
+  "ingredients": [
+   "1 pâte feuilletée",
+   "1 bûche de chèvre (200 g)",
+   "2 c. à s. de miel",
+   "30 g de noix",
+   "2 branches de thym",
+   "1 jaune d'œuf"
+  ],
+  "steps": [
+   "Préchauffe le four à 200 °C.",
+   "Découpe 24 petits carrés de pâte et pique le centre à la fourchette.",
+   "Dore les bords au jaune d'œuf et pose un morceau de chèvre au milieu.",
+   "Ajoute quelques éclats de noix et un peu de thym.",
+   "Enfourne 15 min, puis arrose d'un filet de miel à la sortie du four."
+  ],
+  "tip": "Remplace les noix par des figues sèches en petits dés pour une version plus douce.",
+  "photo_url": null,
+  "source_url": null,
+  "video_url": null
+ },
+ {
+  "slug": "blinis-saumon-fume-citron",
+  "title": "Blinis saumon fumé & citron",
+  "section": "Apéro & petits fours",
+  "tags": [
+   "Apéro"
+  ],
+  "times": [
+   {
+    "label": "Prépa",
+    "value": "15 min"
+   },
+   {
+    "label": "Repos",
+    "value": "30 min"
+   },
+   {
+    "label": "Cuisson",
+    "value": "15 min"
+   }
+  ],
+  "servings": "25 mini-blinis",
+  "level": 1,
+  "ingredients": [
+   "150 g de farine",
+   "1/2 sachet de levure chimique",
+   "1 yaourt nature",
+   "2 œufs",
+   "5 cl de lait",
+   "1 pincée de sel",
+   "150 g de fromage frais",
+   "1 citron non traité",
+   "150 g de saumon fumé",
+   "1/2 bouquet d'aneth"
+  ],
+  "steps": [
+   "Mélange la farine, la levure et le sel, puis ajoute le yaourt, les œufs et le lait. Laisse reposer 30 min.",
+   "Fais chauffer une poêle légèrement huilée et dépose des petites cuillères de pâte.",
+   "Cuis 1 à 2 min de chaque côté, puis laisse refroidir.",
+   "Mélange le fromage frais avec le zeste et un filet de jus de citron.",
+   "Tartine les blinis, ajoute le saumon et un brin d'aneth."
+  ],
+  "tip": "Fais les blinis la veille, mais garnis-les au dernier moment.",
+  "photo_url": null,
+  "source_url": null,
+  "video_url": null
+ },
+ {
+  "slug": "palmiers-pesto-parmesan",
+  "title": "Palmiers pesto & parmesan",
+  "section": "Apéro & petits fours",
+  "tags": [
+   "Apéro"
+  ],
+  "times": [
+   {
+    "label": "Prépa",
+    "value": "10 min"
+   },
+   {
+    "label": "Repos",
+    "value": "20 min"
+   },
+   {
+    "label": "Cuisson",
+    "value": "15 min"
+   }
+  ],
+  "servings": "30 palmiers",
+  "level": 1,
+  "ingredients": [
+   "1 pâte feuilletée rectangulaire",
+   "4 c. à s. de pesto",
+   "50 g de parmesan râpé",
+   "1 c. à s. de graines de sésame"
+  ],
+  "steps": [
+   "Étale la pâte, tartine-la de pesto et parsème de parmesan.",
+   "Roule les deux longs côtés vers le centre jusqu'à ce qu'ils se touchent.",
+   "Place 20 min au congélateur pour raffermir.",
+   "Préchauffe le four à 200 °C. Coupe des tranches de 1 cm et pose-les à plat.",
+   "Parsème de sésame et enfourne 15 min, en les retournant à mi-cuisson."
+  ],
+  "tip": "Ça marche aussi avec de la tapenade ou de la tomate séchée.",
+  "photo_url": null,
+  "source_url": null,
+  "video_url": null
+ },
+ {
+  "slug": "mini-falafels-au-four",
+  "title": "Mini-falafels au four, sauce yaourt",
+  "section": "Apéro & petits fours",
+  "tags": [
+   "Apéro",
+   "Healthy",
+   "Végétarien"
+  ],
+  "times": [
+   {
+    "label": "Prépa",
+    "value": "20 min"
+   },
+   {
+    "label": "Repos",
+    "value": "12 h"
+   },
+   {
+    "label": "Cuisson",
+    "value": "25 min"
+   }
+  ],
+  "servings": "25 mini-falafels",
+  "level": 2,
+  "ingredients": [
+   "250 g de pois chiches secs",
+   "1 oignon",
+   "2 gousses d'ail",
+   "1 bouquet de persil",
+   "1 bouquet de coriandre",
+   "2 c. à c. de cumin",
+   "1 c. à c. de sel",
+   "2 c. à s. de farine",
+   "3 c. à s. d'huile d'olive",
+   "1 yaourt grec",
+   "1 c. à s. de jus de citron"
+  ],
+  "steps": [
+   "La veille, couvre les pois chiches de beaucoup d'eau froide et laisse tremper 12 h.",
+   "Préchauffe le four à 200 °C. Égoutte et sèche bien les pois chiches.",
+   "Mixe-les crus avec l'oignon, l'ail, les herbes, le cumin et le sel : garde un peu de grain.",
+   "Ajoute la farine, forme 25 petites boules et aplatis-les légèrement.",
+   "Huile-les des deux côtés et enfourne 25 min, en les retournant à mi-cuisson.",
+   "Mélange le yaourt et le citron, et sers à côté."
+  ],
+  "tip": "N'utilise pas de pois chiches en boîte : trop humides, les falafels se défont.",
+  "photo_url": null,
+  "source_url": null,
+  "video_url": null
  }
 ]

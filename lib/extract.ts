@@ -204,7 +204,7 @@ async function withClaude(material: string, hint: Partial<Draft>, images: string
   const prompt = `${intro}
 Rédige la fiche recette EN FRANÇAIS (traduis si besoin), sans inventer : si une info manque, laisse le champ vide.
 Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, de la forme :
-{"title": "", "section": "une de : Petit-déjeuner & brunch | Salades & entrées | Plats du quotidien | Plats du soir | Recettes d'hiver | Recettes du monde | Healthy | Douceurs",
+{"title": "", "section": "une de : Petit-déjeuner & brunch | Salades & entrées | Apéro & petits fours | Plats du quotidien | Plats du soir | Recettes d'hiver | Recettes du monde | Healthy | Douceurs",
  "tags": ["2 ou 3 mots-clés courts"], "times": [{"label": "Prépa", "value": "15 min"}, {"label": "Cuisson", "value": "20 min"}],
  "servings": "4 pers.", "level": 1, "ingredients": ["200 g de farine", "..."], "steps": ["Étape courte et claire", "..."], "tip": "une astuce si le contenu en donne une, sinon vide"}
 level : 1 = facile, 2 = moyen, 3 = difficile. Étapes : 4 à 10 phrases à l'impératif, tutoiement.
