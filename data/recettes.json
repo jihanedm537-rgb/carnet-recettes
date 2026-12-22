@@ -2806,5 +2806,51 @@
   "photo_url": "/photos/panna-cotta-aux-fruits-rouges.jpg",
   "source_url": null,
   "video_url": null
+ },
+ {
+  "slug": "cheesecake-speculoos-citron",
+  "title": "Cheesecake spéculoos & citron",
+  "section": "Douceurs",
+  "tags": [
+   "Douceurs"
+  ],
+  "times": [
+   {
+    "label": "Prépa",
+    "value": "25 min"
+   },
+   {
+    "label": "Cuisson",
+    "value": "50 min"
+   },
+   {
+    "label": "Repos",
+    "value": "6 h"
+   }
+  ],
+  "servings": "10 parts",
+  "level": 2,
+  "ingredients": [
+   "250 g de biscuits spéculoos",
+   "100 g de beurre fondu",
+   "600 g de fromage frais type Philadelphia",
+   "130 g de sucre",
+   "20 cl de crème fraîche épaisse",
+   "3 œufs",
+   "2 citrons non traités (zeste + 6 cl de jus)",
+   "2 c. à s. de maïzena"
+  ],
+  "steps": [
+   "Préchauffe le four à 160 °C. Mixe les spéculoos, mélange-les au beurre et tasse-les au fond d'un moule à charnière de 22 cm. Réserve au frais.",
+   "Fouette le fromage frais avec le sucre et la maïzena, juste assez pour lisser.",
+   "Ajoute la crème, le zeste et le jus des citrons, puis les œufs un par un, sans trop battre.",
+   "Verse sur la base et enfourne 50 min : les bords sont pris, le centre tremblote encore.",
+   "Éteins le four, entrouvre la porte et laisse refroidir 1 h dedans.",
+   "Réfrigère au moins 6 h. Démoule et parsème de miettes de spéculoos et de zeste."
+  ],
+  "tip": "Sors le fromage frais et les œufs 1 h avant : la crème sera lisse, sans grumeaux.",
+  "photo_url": null,
+  "source_url": null,
+  "video_url": null
  }
 ]
